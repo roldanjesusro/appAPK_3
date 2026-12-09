@@ -1,0 +1,35 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.foreststudio.wallpaper'
+    compileSdkVersion 33
+
+    defaultConfig {
+        applicationId "com.foreststudio.wallpaper"
+        minSdkVersion 14
+        targetSdkVersion 28
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // Cero dependencias externas ni AndroidX para que el APK pese < 1 MB
+    // y funcione fluido en Galaxy Tab 10.1 (Android 4.0.4 / 1 GB RAM).
+}

@@ -1,0 +1,2 @@
+-keep class com.foreststudio.wallpaper.ForestLiveWallpaperService { *; }
+-keep class com.foreststudio.wallpaper.SettingsActivity { *; }
