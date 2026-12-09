@@ -1,0 +1,45 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '11'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Assemble Debug APK
+        run: |
+          SETTINGS_FILE=$(find . -maxdepth 2 -name "settings.gradle" | head -n 1)
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "No se encontro settings.gradle en el repositorio."
+            exit 1
+          fi
+          cd "$(dirname "$SETTINGS_FILE")"
+          if grep -q "4\.2\.2" build.gradle; then
+            G_VER="6.9.4"
+          else
+            G_VER="7.6.4"
+          fi
+          curl -fsSL "https://services.gradle.org/distributions/gradle-${G_VER}-bin.zip" -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /tmp/gradle
+          "/tmp/gradle/gradle-${G_VER}/bin/gradle" assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ForestStudioWallpaper-Android4-apk
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
